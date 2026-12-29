@@ -2,7 +2,7 @@
 
 A React + Django app that helps a truck driver pick the safest route. It compares three routes by the forecast weather the truck will meet at each point along the trip, the load weight, and the drive time.
 
-**Live app:** `<your Vercel URL>` · **API:** `<your Render URL>/api/health/` · **Walkthrough:** `<your Loom link>`
+**Live app:** `<your Vercel URL>` · **API:** `<your API URL>/api/health/` · **Walkthrough:** `<your Loom link>`
 
 ## What it does
 
@@ -115,12 +115,13 @@ npm run dev                 # http://localhost:5173
 
 The response holds `routes[]`, each with its geometry, distance, duration, arrival, `checkpoints[]` (ETA, wind, rain, snow, level, reasons), a summary (miles per level, average risk, worst level), `rank`, `recommended` and, for the pick, `reason`. It also holds `heatmap` with `points`, `hours` and `levels[hour][point]`.
 
-## Deploy
+## Deploy (both parts on Vercel's free plan)
 
-- **API on Render:** New → Blueprint → pick this repo. Render reads `render.yaml`. Set `CORS_ALLOWED_ORIGINS` to the Vercel URL.
-- **Frontend on Vercel:** import the repo, set the root directory to `frontend`, and add `VITE_API_URL=https://<your-api>.onrender.com`.
+- **API:** import the repo into Vercel with **Root Directory = `backend`**. `backend/vercel.json` runs Django through Vercel's Python runtime. Set `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS=.vercel.app`, `DJANGO_SECRET_KEY=<random>`, and optionally `ORS_API_KEY`.
+- **Frontend:** import the same repo again with **Root Directory = `frontend`** (Vite preset), and set `VITE_API_URL=https://<api-project>.vercel.app`.
+- Then set `CORS_ALLOWED_ORIGINS=https://<frontend-project>.vercel.app` on the API project.
 
-On Render's free plan the API sleeps when idle, so the first request after a while can take ~30–60 s.
+`render.yaml` is also included if you prefer Render for the API.
 
 ## Limits and next steps
 
