@@ -2,7 +2,7 @@
 
 A React + Django app that helps a truck driver pick the safest route. It compares three routes by the forecast weather the truck will meet at each point along the trip, the load weight, and the drive time.
 
-**Live app:** `<your Vercel URL>` · **API:** `<your API URL>/api/health/` · **Walkthrough:** `<your Loom link>`
+**Live app:** https://weather-aware-truck-routing-smoky.vercel.app · **API:** https://truck-routing-api-chi.vercel.app/api/health/ · **Walkthrough:** `<your Loom link>`
 
 ## What it does
 
