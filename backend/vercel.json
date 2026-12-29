@@ -1,4 +1,10 @@
 {
-  "builds": [{ "src": "config/wsgi.py", "use": "@vercel/python" }],
+  "builds": [
+    {
+      "src": "config/wsgi.py",
+      "use": "@vercel/python",
+      "config": { "includeFiles": ["routing/**", "config/**"] }
+    }
+  ],
   "routes": [{ "src": "/(.*)", "dest": "config/wsgi.py" }]
 }
